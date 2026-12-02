@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nocturno — Tostadores de café de especialidad</title>
+<meta name="description" content="Demo conceptual de web inmersiva con vídeo guiado por scroll.">
+<meta name="theme-color" content="#0a0908">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__brand">Nocturno</div>
+  <div class="loader__row">
+    <span>Moliendo</span>
+    <span class="loader__num"><b id="loaderNum">0</b>%</span>
+  </div>
+  <div class="loader__bar"><i id="loaderBar"></i></div>
+</div>
+
+<header class="nav">
+  <a class="nav__logo" href="#top" aria-label="Nocturno, inicio">Nocturno</a>
+  <nav class="nav__links" aria-label="Principal">
+    <a href="#origen">Origen</a>
+    <a href="#extraccion">Extracción</a>
+    <a href="#taza">La taza</a>
+    <a href="#cafes">Cafés</a>
+  </nav>
+  <a class="btn btn--sm" href="#cafes">Comprar café</a>
+</header>
+
+<canvas id="stage" class="stage" aria-hidden="true"></canvas>
+<div class="stage-shade" aria-hidden="true"></div>
+
+<ol class="rail" aria-hidden="true">
+  <li data-rail="0"><span>01</span><i></i></li>
+  <li data-rail="1"><span>02</span><i></i></li>
+  <li data-rail="2"><span>03</span><i></i></li>
+</ol>
+
+<main id="top">
+
+  <!-- ESCENA 1 · EL GRANO -->
+  <section class="scene" id="origen" data-scene="0">
+    <div class="scene__pin">
+      <div class="ghost" data-ghost="-1">Origen</div>
+
+      <div class="cap cap--hero" data-from="-1" data-to="0.2">
+        <p class="eyebrow">Tostadores de especialidad · Desde 2014</p>
+        <h1>El café,<br><em>sin prisa.</em></h1>
+        <p class="lead">Lotes pequeños, tueste lento y una sola obsesión: que la primera taza del día merezca la pena.</p>
+        <div class="scrollhint"><i></i><span>Desliza para empezar</span></div>
+      </div>
+
+      <div class="cap cap--left" data-from="0.3" data-to="0.62">
+        <p class="num">01 — Origen</p>
+        <h2>Cada grano tiene<br><em>nombre y apellido.</em></h2>
+        <p>Compramos directamente a once fincas entre 1.600 y 2.100 metros. Sabemos quién lo cultivó, cuándo se recogió y cuánto se pagó por él.</p>
+      </div>
+
+      <div class="cap cap--right" data-from="0.68" data-to="1.2">
+        <p class="num">Tueste</p>
+        <h2>Doce kilos<br><em>cada vez.</em></h2>
+        <p>Tostamos los lunes, en tandas cortas, y lo enviamos esa misma semana. Nunca verás un paquete nuestro con más de quince días.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCENA 2 · LA EXTRACCIÓN -->
+  <section class="scene" id="extraccion" data-scene="1">
+    <div class="scene__pin">
+      <div class="ghost" data-ghost="1">Presión</div>
+
+      <div class="cap cap--right" data-from="0.1" data-to="0.45">
+        <p class="num">02 — Extracción</p>
+        <h2>Nueve bares.<br><em>Veintisiete segundos.</em></h2>
+        <p>Ni uno más. El espresso no admite atajos: o el grano está en su punto, o la taza lo cuenta.</p>
+      </div>
+
+      <div class="cap cap--right cap--stats" data-from="0.55" data-to="1.2">
+        <p class="num">La receta de la casa</p>
+        <dl class="stats">
+          <div><dt>18<small>g</small></dt><dd>de café molido al momento</dd></div>
+          <div><dt>93<small>°C</small></dt><dd>de temperatura de agua</dd></div>
+          <div><dt>36<small>g</small></dt><dd>en taza, crema incluida</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCENA 3 · LA TAZA -->
+  <section class="scene" id="taza" data-scene="2">
+    <div class="scene__pin">
+      <div class="ghost" data-ghost="-1">La taza</div>
+
+      <div class="cap cap--left" data-from="0.1" data-to="0.48">
+        <p class="num">03 — La taza</p>
+        <h2>Lo demás<br><em>es cosa tuya.</em></h2>
+        <p>Solo, cortado o con leche. Un buen café no necesita instrucciones, solo cinco minutos sin mirar el móvil.</p>
+      </div>
+
+      <div class="cap cap--left cap--cta" data-from="0.6" data-to="1.2">
+        <h2 class="big">Tu próxima taza<br><em>empieza aquí.</em></h2>
+        <a class="btn" href="#cafes">Ver los cafés de la semana</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENIDO -->
+  <div class="content">
+
+    <section class="manifesto">
+      <p class="eyebrow">Manifiesto</p>
+      <p class="manifesto__text" id="manifesto">Creemos en el café que se toma despacio. En pagar bien a quien lo cultiva, tostar poco y a menudo, y no esconder nada detrás de una etiqueta bonita.</p>
+    </section>
+
+    <section class="cafes" id="cafes">
+      <header class="cafes__head">
+        <div>
+          <p class="eyebrow">Cafés de la semana</p>
+          <h2>Tres orígenes,<br><em>un solo tueste.</em></h2>
+        </div>
+        <p>Tostados el lunes. Enviados el martes. En tu molinillo el jueves.</p>
+      </header>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card__img"><img src="frames/s1/m/0078.webp" alt="Granos de café recién tostados" loading="lazy"></div>
+          <div class="card__body">
+            <p class="card__meta"><span>Etiopía</span><span>Lavado · 2.050 m</span></p>
+            <h3>Guji Hambela</h3>
+            <p class="card__notes">Bergamota, melocotón, té negro</p>
+            <div class="card__foot"><b>14,50 €</b><span>250 g</span><a href="#cafes" aria-label="Añadir Guji Hambela">Añadir</a></div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card__img"><img src="frames/s2/m/0128.webp" alt="Espresso cayendo de la máquina" loading="lazy"></div>
+          <div class="card__body">
+            <p class="card__meta"><span>Colombia</span><span>Honey · 1.780 m</span></p>
+            <h3>Huila El Mirador</h3>
+            <p class="card__notes">Cacao, panela, cereza madura</p>
+            <div class="card__foot"><b>12,90 €</b><span>250 g</span><a href="#cafes" aria-label="Añadir Huila El Mirador">Añadir</a></div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card__img"><img src="frames/s3/m/0146.webp" alt="Taza de café con leche" loading="lazy"></div>
+          <div class="card__body">
+            <p class="card__meta"><span>Guatemala</span><span>Natural · 1.650 m</span></p>
+            <h3>Antigua San Miguel</h3>
+            <p class="card__notes">Avellana, caramelo, naranja</p>
+            <div class="card__foot"><b>13,40 €</b><span>250 g</span><a href="#cafes" aria-label="Añadir Antigua San Miguel">Añadir</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Tostado cada lunes</span><i>✦</i><span>Envío en 24 h</span><i>✦</i><span>Comercio directo</span><i>✦</i><span>Molido a tu medida</span><i>✦</i>
+        <span>Tostado cada lunes</span><i>✦</i><span>Envío en 24 h</span><i>✦</i><span>Comercio directo</span><i>✦</i><span>Molido a tu medida</span><i>✦</i>
+      </div>
+    </div>
+
+    <section class="cta">
+      <p class="eyebrow">Suscripción</p>
+      <h2>Café recién tostado<br><em>en tu puerta, cada mes.</em></h2>
+      <p>Elige cantidad y molienda. Pausa o cancela cuando quieras.</p>
+      <a class="btn btn--light" href="#top">Empezar desde 11 € al mes</a>
+    </section>
+
+    <footer class="footer">
+      <span class="footer__logo">Nocturno</span>
+      <span>Marca ficticia · Demo conceptual de Studio Tresde</span>
+      <a href="../index.html">← Todas las demos</a>
+    </footer>
+  </div>
+</main>
+
+<script>
+window.DEMO = {
+  bg: '#0a0908', bg0: 'rgba(10,9,8,0)',
+  scenes: [
+    { dir: 's1', count: 150 },
+    { dir: 's2', count: 150, shift: -0.16 },
+    { dir: 's3', count: 150, shift: 0.17 },
+  ],
+};
+</script>
+<script src="../shared/lenis.min.js"></script>
+<script src="../shared/scrollseq.js"></script>
+</body>
+</html>

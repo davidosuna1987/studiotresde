@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BRASA — Asador de leña</title>
+<meta name="description" content="Demo conceptual de web inmersiva para restaurante.">
+<meta name="theme-color" content="#0b0706">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__brand">BRASA</div>
+  <div class="loader__row"><span>Encendiendo la parrilla</span><span class="loader__num"><b id="loaderNum">0</b>%</span></div>
+  <div class="loader__bar"><i id="loaderBar"></i></div>
+</div>
+
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <a class="nav__logo" href="#top" aria-label="Brasa, inicio">BRASA<sup>®</sup></a>
+  <nav class="nav__links" aria-label="Principal">
+    <a href="#llama">La llama</a>
+    <a href="#carne">La carne</a>
+    <a href="#punto">El punto</a>
+    <a href="#carta">Carta</a>
+  </nav>
+  <a class="btn btn--sm" href="#reservar">Reservar mesa</a>
+</header>
+
+<canvas id="stage" class="stage" aria-hidden="true"></canvas>
+<div class="stage-shade" aria-hidden="true"></div>
+<div class="embers" id="embers" aria-hidden="true"></div>
+
+<a class="badge" href="#reservar" aria-label="Reservar mesa">
+  <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+    <text><textPath href="#circ">RESERVA TU MESA ✦ RESERVA TU MESA ✦ </textPath></text></svg>
+  <b>→</b>
+</a>
+
+<main id="top">
+
+  <section class="scene" id="llama" data-scene="0">
+    <div class="scene__pin">
+      <div class="ghost ghost--a" data-ghost="-1">FUEGO — FUEGO — FUEGO — FUEGO</div>
+      <div class="ghost ghost--b" data-ghost="1">LEÑA — BRASA — LEÑA — BRASA</div>
+
+      <div class="cap cap--hero" data-from="-1" data-to="0.16">
+        <p class="eyebrow">Asador de leña · Desde 1987</p>
+        <h1>Nada se cocina<br><mark>sin fuego.</mark></h1>
+        <div class="scrollhint"><i></i><span>Baja y huele</span></div>
+      </div>
+
+      <div class="cap cap--left" data-from="0.26" data-to="0.6">
+        <p class="num">01 / La llama</p>
+        <h2><span>Encina, sarmiento</span><br><mark>y paciencia.</mark></h2>
+        <p>Encendemos a las seis de la mañana. A mediodía la brasa está donde tiene que estar. No hay gas, no hay plancha, no hay truco.</p>
+        <span class="tag tag--a">Leña de encina</span>
+      </div>
+
+      <div class="cap cap--right" data-from="0.66" data-to="1.2">
+        <div class="huge">800<small>°C</small></div>
+        <p>La temperatura de la parrilla cuando entra la carne. Sellamos en noventa segundos por lado.</p>
+        <span class="tag tag--b">Sin gas. Nunca.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="carne" data-scene="1">
+    <div class="scene__pin">
+      <div class="ghost ghost--a" data-ghost="1">VACA VIEJA — VACA VIEJA — VACA VIEJA</div>
+      <div class="ghost ghost--b" data-ghost="-1">45 DÍAS — 45 DÍAS — 45 DÍAS — 45 DÍAS</div>
+
+      <div class="cap cap--left" data-from="0.08" data-to="0.46">
+        <p class="num">02 / La carne</p>
+        <h2><span>Vaca vieja.</span><br><mark>45 días</mark> <span>de cámara.</span></h2>
+        <p>Trabajamos con tres ganaderos de Galicia y León. Cada pieza madura en nuestra cámara, a la vista, hasta que está lista.</p>
+      </div>
+
+      <div class="cap cap--right cap--menu" data-from="0.54" data-to="1.2">
+        <p class="num">Hoy en la parrilla</p>
+        <ul class="cuts">
+          <li><span>Chuletón de vaca vieja</span><i></i><b>78 €/kg</b></li>
+          <li><span>Lomo alto madurado</span><i></i><b>64 €/kg</b></li>
+          <li><span>Solomillo a la brasa</span><i></i><b>32 €</b></li>
+          <li><span>Molleja de corazón</span><i></i><b>19 €</b></li>
+        </ul>
+        <span class="tag tag--a">Se pesa en mesa</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="punto" data-scene="2">
+    <div class="scene__pin">
+      <div class="ghost ghost--a" data-ghost="-1">AL PUNTO — AL PUNTO — AL PUNTO</div>
+      <div class="ghost ghost--b" data-ghost="1">O NO SE SIRVE — O NO SE SIRVE</div>
+
+      <div class="cap cap--left" data-from="0.08" data-to="0.46">
+        <p class="num">03 / El punto</p>
+        <h2><span>Al punto.</span><br><mark>O no se sirve.</mark></h2>
+        <p>Sal gorda, reposo y a la mesa en plato caliente. Si la quieres muy hecha, te recomendaremos otro plato. Con cariño.</p>
+      </div>
+
+      <div class="cap cap--center" data-from="0.58" data-to="1.2">
+        <h2 class="big">¿Tienes<br><mark>hambre?</mark></h2>
+        <a class="btn" href="#reservar">Reservar mesa</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="content">
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track"><span>Chuletón</span><i>✦</i><span>Lomo alto</span><i>✦</i><span>Solomillo</span><i>✦</i><span>Molleja</span><i>✦</i><span>Chuletón</span><i>✦</i><span>Lomo alto</span><i>✦</i><span>Solomillo</span><i>✦</i><span>Molleja</span><i>✦</i></div>
+      <div class="marquee__track marquee__track--rev"><span>Pimientos asados</span><i>✦</i><span>Puerro a la llama</span><i>✦</i><span>Patata al rescoldo</span><i>✦</i><span>Tarta de queso ahumada</span><i>✦</i><span>Pimientos asados</span><i>✦</i><span>Puerro a la llama</span><i>✦</i><span>Patata al rescoldo</span><i>✦</i><span>Tarta de queso ahumada</span><i>✦</i></div>
+    </div>
+
+    <section class="carta" id="carta">
+      <header class="carta__head">
+        <p class="eyebrow">La carta</p>
+        <h2 id="manifesto">Poca carta. Mucho fuego. Todo pasa por la parrilla, hasta el postre.</h2>
+      </header>
+      <ul class="dishes" id="dishes">
+        <li class="reveal" data-img="frames/s1/d/0040.webp"><span>01</span><h3>Chuletón de vaca vieja</h3><p>45 días · mínimo 1 kg</p><b>78 €/kg</b></li>
+        <li class="reveal" data-img="frames/s2/d/0120.webp"><span>02</span><h3>Lomo alto madurado</h3><p>Rubia gallega · 30 días</p><b>64 €/kg</b></li>
+        <li class="reveal" data-img="frames/s3/d/0090.webp"><span>03</span><h3>Solomillo a la brasa</h3><p>250 g · sal de Añana</p><b>32 €</b></li>
+        <li class="reveal" data-img="frames/s1/d/0110.webp"><span>04</span><h3>Puerro a la llama</h3><p>Romesco y avellana</p><b>14 €</b></li>
+        <li class="reveal" data-img="frames/s3/d/0020.webp"><span>05</span><h3>Tarta de queso ahumada</h3><p>Al horno de leña</p><b>9 €</b></li>
+      </ul>
+      <div class="floater" id="floater" aria-hidden="true"><img alt=""></div>
+    </section>
+
+    <section class="cta" id="reservar">
+      <div class="cta__grid">
+        <h2>Mesa para<br>esta noche.</h2>
+        <div>
+          <dl>
+            <div><dt>Horario</dt><dd>Mar–Sáb · 13:30–16:00 / 20:30–23:30</dd></div>
+            <div><dt>Dónde</dt><dd>Calle del Humo, 12 · Madrid</dd></div>
+            <div><dt>Teléfono</dt><dd>910 000 000</dd></div>
+          </dl>
+          <a class="btn btn--dark" href="#top">Reservar ahora</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span class="footer__logo">BRASA<sup>®</sup></span>
+      <span>Marca ficticia · Demo conceptual de Studio Tresde</span>
+      <a href="../index.html">← Todas las demos</a>
+    </footer>
+  </div>
+</main>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const bar = document.querySelector('.progress i');
+  const badge = document.querySelector('.badge svg');
+  window.DEMO = {
+    bg: '#0b0706', bg0: 'rgba(11,7,6,0)', zoom: 0.18, ghostTravel: 110,
+    scenes: [
+      { dir: 's1', count: 150, mfit: 'cover' },
+      { dir: 's2', count: 150, mfit: 'cover' },
+      { dir: 's3', count: 150, mfit: 'cover' },
+    ],
+    onFrame() {
+      const total = scrollY / Math.max(1, root.scrollHeight - innerHeight);
+      bar.style.transform = `scaleX(${total.toFixed(4)})`;
+      badge.style.transform = `rotate(${(scrollY * 0.12).toFixed(1)}deg)`;
+    },
+  };
+
+  // chispas
+  const embers = document.getElementById('embers');
+  const n = innerWidth < 860 ? 14 : 30;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span');
+    s.style.cssText = `left:${Math.random() * 100}%;--d:${5 + Math.random() * 8}s;--w:${2 + Math.random() * 4}px;--x:${(Math.random() - 0.5) * 30}vw;animation-delay:-${Math.random() * 12}s`;
+    embers.append(s);
+  }
+
+  // imagen que sigue al cursor en la carta
+  const fl = document.getElementById('floater'), img = fl.querySelector('img');
+  let tx = 0, ty = 0, x = 0, y = 0, on = false;
+  document.querySelectorAll('#dishes li').forEach((li) => {
+    li.addEventListener('mouseenter', () => { img.src = li.dataset.img; fl.classList.add('on'); on = true; });
+    li.addEventListener('mouseleave', () => { fl.classList.remove('on'); on = false; });
+  });
+  addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; });
+  (function loop() {
+    x += (tx - x) * 0.14; y += (ty - y) * 0.14;
+    if (on) fl.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${((tx - x) * 0.06).toFixed(2)}deg)`;
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+<script src="../shared/lenis.min.js"></script>
+<script src="../shared/scrollseq.js"></script>
+</body>
+</html>

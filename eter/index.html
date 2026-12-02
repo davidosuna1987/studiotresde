@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Éter — Aviación privada</title>
+<meta name="description" content="Demo conceptual de web inmersiva para aviación privada.">
+<meta name="theme-color" content="#0b111b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/lux.css">
+<style>
+  :root {
+    --bg: #0b111b; --accent: #ffd7a6; --display: "Marcellus", serif; --sans: "Outfit", system-ui, sans-serif;
+    --shade: linear-gradient(90deg, rgba(11, 17, 27, .5) 0%, rgba(11, 17, 27, .05) 60%, transparent 100%), linear-gradient(180deg, rgba(11, 17, 27, .45) 0%, transparent 24%, transparent 58%, rgba(11, 17, 27, .6) 100%);
+  }
+  body { font-weight: 300; }
+  h1, h2 { text-transform: uppercase; letter-spacing: .04em; }
+  h1 { font-size: clamp(44px, 8.6vw, 150px); line-height: 1; }
+  h2 { font-size: clamp(30px, 4.2vw, 72px); line-height: 1.06; }
+  em { font-style: normal; }
+  .cap { text-shadow: 0 2px 30px rgba(11, 17, 27, .55); }
+  .manifesto__text { text-transform: none; letter-spacing: 0; }
+  .altitude { position: fixed; left: var(--pad); top: 50%; z-index: 40; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-start; gap: 10px; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); pointer-events: none; transition: opacity .6s; }
+  .altitude i { width: 1px; height: clamp(120px, 26vh, 240px); background: var(--line); position: relative; }
+  .altitude i::after { content: ""; position: absolute; left: -3px; bottom: calc(var(--alt, 0) * 100%); width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 16px 2px var(--accent); }
+  .altitude b { font-family: var(--display); font-weight: 400; font-size: 22px; letter-spacing: .06em; color: var(--ink); }
+  body.in-content .altitude { opacity: 0; }
+  .cap:not(.cap--right):not(.cap--center) { left: calc(var(--pad) + clamp(70px, 8vw, 130px)); }
+  @media (max-width: 860px) { .altitude { display: none; } .cap:not(.cap--right):not(.cap--center) { left: var(--pad); } }
+</style>
+</head>
+<body class="is-loading" data-scene="0">
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__brand">Éter</div>
+  <div class="loader__row"><span>Preparando la cabina</span><span class="loader__num"><b id="loaderNum">0</b> %</span></div>
+  <div class="loader__bar"><i id="loaderBar"></i></div>
+</div>
+
+<header class="nav">
+  <a class="nav__logo" href="#top" aria-label="Éter, inicio">Éter</a>
+  <nav class="nav__links" aria-label="Principal">
+    <a href="#despegar">Despegar</a><a href="#crucero">Crucero</a><a href="#llegar">Llegar</a><a href="#rutas">Rutas</a>
+  </nav>
+  <a class="btn btn--sm" href="#reservar">Pedir vuelo</a>
+</header>
+
+<canvas id="stage" class="stage" aria-hidden="true"></canvas>
+<div class="stage-shade" aria-hidden="true"></div>
+
+<div class="altitude" aria-hidden="true"><b id="alt">0 m</b><i></i><span>Altitud</span></div>
+<div class="hud hud--tr" aria-hidden="true">
+  <span data-s="0">Ascenso · 2.400 ft/min · Viento 240°/12</span>
+  <span data-s="1">FL 410 · Mach 0.82 · −56 °C exterior</span>
+  <span data-s="2">Descenso · 18 min a destino</span>
+</div>
+<ol class="chapters" aria-hidden="true">
+  <li><b>01</b>Despegar</li><li><b>02</b>Crucero</li><li><b>03</b>Llegar</li>
+</ol>
+
+<main id="top">
+  <section class="scene" id="despegar" data-scene="0">
+    <div class="scene__pin">
+      <div class="cap cap--hero" data-from="-1" data-to="0.16">
+        <p class="eyebrow">Aviación privada · 40 aeropuertos en Europa</p>
+        <h1><span class="ln"><span>Por encima</span></span><span class="ln"><span><em>de todo.</em></span></span></h1>
+        <div class="scrollhint"><i></i><span>Desliza para despegar</span></div>
+      </div>
+      <div class="cap" data-from="0.3" data-to="0.62">
+        <p class="num">01 — Despegar</p>
+        <h2><span class="ln"><span>Llegas quince</span></span><span class="ln"><span>minutos antes.</span></span><span class="ln"><span><em>No dos horas.</em></span></span></h2>
+        <p>Terminal privada, sin colas y con el coche a pie de avión. Cierras la puerta y el vuelo sale.</p>
+      </div>
+      <div class="cap cap--right" data-from="0.7" data-to="1.2">
+        <p class="num">Tu horario</p>
+        <p>El avión te espera a ti. Si la reunión se alarga, el despegue también.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="crucero" data-scene="1">
+    <div class="scene__pin">
+      <div class="cap" data-from="0.1" data-to="0.46">
+        <p class="num">02 — Crucero</p>
+        <h2><span class="ln"><span>12.500 metros.</span></span><span class="ln"><span><em>Silencio.</em></span></span></h2>
+        <p>Por encima del tráfico comercial y del mal tiempo. Ocho butacas, una mesa de trabajo y nadie que te pida que apagues nada.</p>
+      </div>
+      <div class="cap cap--right" data-from="0.56" data-to="1.2">
+        <p class="num">La flota</p>
+        <ul class="specs">
+          <li><b>870<small>km/h</small></b><span>Velocidad de crucero</span></li>
+          <li><b>8</b><span>Pasajeros</span></li>
+          <li><b>5.900<small>km</small></b><span>Autonomía</span></li>
+          <li><b>24<small>h</small></b><span>Operaciones</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="llegar" data-scene="2">
+    <div class="scene__pin">
+      <div class="cap" data-from="0.1" data-to="0.46">
+        <p class="num">03 — Llegar</p>
+        <h2><span class="ln"><span>Aterrizas donde</span></span><span class="ln"><span>quieres, <em>no donde</em></span></span><span class="ln"><span><em>te dejan.</em></span></span></h2>
+        <p>Operamos en aeródromos a los que no llegan las aerolíneas. Más cerca de tu destino, casi siempre.</p>
+      </div>
+      <div class="cap cap--center" data-from="0.6" data-to="1.2">
+        <h2><span class="ln"><span>El cielo</span></span><span class="ln"><span><em>está despejado.</em></span></span></h2>
+        <a class="btn" href="#reservar">Pedir presupuesto de vuelo</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="content">
+    <section class="block">
+      <p class="eyebrow">Cómo trabajamos</p>
+      <p class="manifesto__text" id="manifesto">Un equipo de operaciones propio, tripulaciones fijas y un solo teléfono. Nos dices adónde y cuándo; del resto no vuelves a saber nada hasta que subes a bordo.</p>
+    </section>
+
+    <section class="block" id="rutas" style="padding-top:0">
+      <div class="head"><h2>Rutas frecuentes</h2><p>Precio orientativo por trayecto, avión completo.</p></div>
+      <ul class="rows">
+        <li class="reveal"><h3>Madrid → Ibiza</h3><span>55 min · Jet ligero</span><b>desde 6.900 €</b></li>
+        <li class="reveal"><h3>Barcelona → Niza</h3><span>50 min · Jet ligero</span><b>desde 7.400 €</b></li>
+        <li class="reveal"><h3>Málaga → Londres</h3><span>2 h 40 · Jet medio</span><b>desde 16.800 €</b></li>
+        <li class="reveal"><h3>Madrid → Ginebra</h3><span>1 h 50 · Jet medio</span><b>desde 13.200 €</b></li>
+      </ul>
+    </section>
+
+    <section class="block cta" id="reservar">
+      <p class="eyebrow">Disponible 24 horas</p>
+      <h2>¿Adónde <em>vamos?</em></h2>
+      <a class="btn" href="#top">Hablar con operaciones</a>
+    </section>
+
+    <footer class="footer">
+      <span>Éter · Marca ficticia</span>
+      <span>Demo conceptual de Studio Tresde</span>
+      <a href="../index.html">← Todas las demos</a>
+    </footer>
+  </div>
+</main>
+
+<script>
+(() => {
+  const alt = document.getElementById('alt');
+  const root = document.documentElement;
+  const fmt = new Intl.NumberFormat('es-ES');
+  let shown = -1;
+  window.DEMO = {
+    bg: '#0b111b', bg0: 'rgba(11,17,27,0)', zoom: 0.14, blend: 'cross',
+    scenes: [
+      { dir: 's1', count: 150, mfit: 'cover' },
+      { dir: 's2', count: 120, mfit: 'cover' },
+      { dir: 's3', count: 150, mfit: 'cover' },
+    ],
+    // Altímetro: sube en la primera escena, se mantiene y baja en la última
+    onFrame({ active, p }) {
+      const a = active === 0 ? p : active === 1 ? 1 : 1 - p * 0.92;
+      const m = Math.round(a * 125) * 100;
+      if (m !== shown) { alt.textContent = fmt.format(m) + ' m'; root.style.setProperty('--alt', a.toFixed(3)); shown = m; }
+      document.body.classList.toggle('in-content', document.querySelector('.nav').classList.contains('is-solid'));
+    },
+  };
+})();
+</script>
+<script src="../shared/lenis.min.js"></script>
+<script src="../shared/scrollseq.js"></script>
+</body>
+</html>

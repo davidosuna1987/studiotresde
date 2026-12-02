@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tacatá — Juguetería de bloques</title>
+<meta name="description" content="Demo conceptual de web 3D para una juguetería: bloques que se montan y se transforman con el scroll.">
+<meta name="theme-color" content="#ffcf3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<style>
+  :root { --scene-bg: #ffcf3a; --ink: #1d1b2e; --pad: clamp(20px, 5vw, 72px); --pop: cubic-bezier(.34, 1.56, .64, 1); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--scene-bg); transition: background .7s ease; }
+  body { font-family: "Nunito", system-ui, sans-serif; font-weight: 700; color: var(--ink); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .stage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; transition: opacity .8s; }
+  body.is-loading .stage { opacity: 0; }
+  body.no-webgl .stage { display: none; }
+
+  .nav { position: fixed; z-index: 20; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 18px var(--pad); }
+  .logo { font: 800 30px/1 "Baloo 2"; letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; }
+  .logo i { width: 26px; height: 26px; border-radius: 7px; background: #e8412f; box-shadow: 4px 4px 0 var(--ink); transform: rotate(-8deg); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; font: 800 17px/1 "Baloo 2"; padding: 15px 24px 13px; border-radius: 16px; background: var(--ink); color: #fff; box-shadow: 0 6px 0 rgba(29, 27, 46, .28); transition: transform .25s var(--pop), box-shadow .25s; }
+  .btn:hover { transform: translateY(-3px) rotate(-1.5deg); box-shadow: 0 10px 0 rgba(29, 27, 46, .28); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(29, 27, 46, .28); }
+  .btn--light { background: #fff; color: var(--ink); }
+
+  .step { position: relative; z-index: 2; min-height: 135vh; display: flex; align-items: center; padding: 0 var(--pad); }
+  .step:first-of-type { min-height: 115vh; }
+  .step--r { justify-content: flex-end; }
+  .txt { width: min(520px, 44vw); }
+  .tag { display: inline-block; font: 800 14px/1 "Baloo 2"; letter-spacing: .08em; text-transform: uppercase; padding: 9px 14px 7px; border-radius: 999px; background: #fff; box-shadow: 3px 3px 0 var(--ink); margin-bottom: 22px; transform: rotate(-3deg); }
+  h1, h2 { font-family: "Baloo 2"; font-weight: 800; line-height: .9; letter-spacing: -.02em; }
+  h1 { font-size: clamp(64px, 10.5vw, 170px); }
+  h2 { font-size: clamp(50px, 7vw, 112px); }
+  .txt p { font-size: clamp(17px, 1.35vw, 21px); line-height: 1.5; margin: 22px 0 28px; max-width: 30em; }
+  .price { font: 800 22px "Baloo 2"; margin-right: 18px; }
+  /* entrada a golpe */
+  .txt > * { opacity: 0; transform: translateY(40px) scale(.86) rotate(2deg); transition: opacity .3s, transform .6s var(--pop); }
+  .tag { transform: translateY(40px) scale(.6) rotate(-14deg); }
+  .step.is-active .txt > * { opacity: 1; transform: none; }
+  .step.is-active .tag { transform: rotate(-3deg); }
+  .step.is-active .txt > :nth-child(2) { transition-delay: .07s; }
+  .step.is-active .txt > :nth-child(3) { transition-delay: .14s; }
+  .step.is-active .txt > :nth-child(4) { transition-delay: .21s; }
+  .hint { margin-top: 30px; font: 800 14px "Baloo 2"; letter-spacing: .1em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+  .hint b { display: block; width: 22px; height: 22px; border-radius: 6px; background: var(--ink); animation: hop 1.1s var(--pop) infinite; }
+  @keyframes hop { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(10px) rotate(90deg); } }
+
+  .dots { position: fixed; z-index: 20; right: 22px; top: 50%; transform: translateY(-50%); display: grid; gap: 10px; }
+  .dots i { width: 12px; height: 12px; border-radius: 4px; background: rgba(29, 27, 46, .22); transition: transform .4s var(--pop), background .3s; }
+  body[data-scene="0"] .dots i:nth-child(1), body[data-scene="1"] .dots i:nth-child(2), body[data-scene="2"] .dots i:nth-child(3), body[data-scene="3"] .dots i:nth-child(4), body[data-scene="4"] .dots i:nth-child(5) { background: var(--ink); transform: scale(1.5) rotate(45deg); }
+
+  .after { position: relative; z-index: 3; background: var(--ink); color: #fff; border-radius: 44px 44px 0 0; padding: clamp(60px, 9vw, 130px) var(--pad) 40px; }
+  .marq { overflow: hidden; white-space: nowrap; font: 800 clamp(44px, 8vw, 120px)/1 "Baloo 2"; margin: 0 calc(var(--pad) * -1) clamp(50px, 7vw, 100px); }
+  .marq span { display: inline-block; animation: mq 16s linear infinite; }
+  .marq em { font-style: normal; color: #ffcf3a; } .marq b { color: #ff6fa5; } .marq u { text-decoration: none; color: #7fd4ff; }
+  @keyframes mq { to { transform: translateX(-50%); } }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .tile { border-radius: 28px; padding: 30px; min-height: 250px; display: flex; flex-direction: column; justify-content: flex-end; color: var(--ink); transition: transform .4s var(--pop); }
+  .tile:hover { transform: translateY(-8px) rotate(-1.5deg); }
+  .tile small { font: 800 13px "Baloo 2"; letter-spacing: .1em; text-transform: uppercase; }
+  .tile h3 { font: 800 38px/1 "Baloo 2"; margin: 6px 0 8px; }
+  .tile p { font-size: 16px; line-height: 1.45; }
+  .foot { display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: space-between; margin-top: 70px; padding-top: 26px; border-top: 2px solid rgba(255, 255, 255, .16); font-size: 14px; opacity: .8; }
+
+  @media (max-width: 860px) {
+    .step, .step--r { align-items: flex-end; justify-content: flex-start; padding-bottom: 9vh; min-height: 125vh; }
+    .txt { width: 100%; }
+    h1 { font-size: 21vw; } h2 { font-size: 15vw; }
+    .txt p { margin: 14px 0 20px; font-size: 16px; }
+    .dots { right: 12px; top: 30%; }
+    .nav .btn { padding: 12px 16px 10px; font-size: 15px; }
+    .grid { grid-template-columns: 1fr; } .tile { min-height: 190px; }
+  }
+</style>
+</head>
+<body class="is-loading" data-scene="0">
+
+<header class="nav">
+  <a class="logo" href="#top"><i></i>Tacatá</a>
+  <a class="btn" href="#tienda">Ver la tienda</a>
+</header>
+
+<canvas id="stage" class="stage" aria-hidden="true"></canvas>
+<div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<main id="top">
+  <section class="step" data-shape="heap" data-side="0.72" data-ry="0.3" data-bg="#ffcf3a">
+    <div class="txt">
+      <span class="tag">Juguetería de bloques</span>
+      <h1>¡A jugar!</h1>
+      <p>Un montón de piezas y ninguna instrucción obligatoria. Baja y mira lo que sale de aquí.</p>
+      <div class="hint"><b></b>Desliza</div>
+    </div>
+  </section>
+
+  <section class="step step--r" data-shape="robot" data-side="-0.8" data-ry="0.55" data-bg="#8fd3ff">
+    <div class="txt">
+      <span class="tag">483 piezas · +6 años</span>
+      <h2>Hola, soy Tornillo.</h2>
+      <p>Anda, saluda y gira la cabeza. Se monta en una tarde y se desmonta en un despiste.</p>
+      <span class="price">34,90 €</span><a class="btn" href="#tienda">Lo quiero</a>
+    </div>
+  </section>
+
+  <section class="step" data-shape="dino" data-side="0.75" data-ry="-0.75" data-bg="#b4ec8c">
+    <div class="txt">
+      <span class="tag">Con las mismas piezas</span>
+      <h2>¡Ram! Ahora ruge.</h2>
+      <p>Cada caja trae tres modelos. Hoy robot, mañana dinosaurio, pasado lo que se te ocurra.</p>
+      <span class="price">3 en 1</span><a class="btn" href="#tienda">Ver modelos</a>
+    </div>
+  </section>
+
+  <section class="step step--r" data-shape="castle" data-side="-0.78" data-ry="0.6" data-spin="0.1" data-bg="#ffb3c7">
+    <div class="txt">
+      <span class="tag">1.120 piezas · +8 años</span>
+      <h2>Y ahora, un castillo.</h2>
+      <p>Cuatro torres, puente, bandera y sitio dentro para esconder al dragón. O al hermano pequeño.</p>
+      <span class="price">59,90 €</span><a class="btn" href="#tienda">Construir</a>
+    </div>
+  </section>
+
+  <section class="step" data-shape="gift" data-side="0.72" data-ry="0.6" data-bg="#c9b6ff">
+    <div class="txt">
+      <span class="tag">Envuelto y con lazo</span>
+      <h2>Regálalo.</h2>
+      <p>Lo envolvemos, le ponemos nombre y llega en 24 horas. Tú solo apuntas el tanto.</p>
+      <a class="btn" href="#tienda">Elegir regalo</a>
+    </div>
+  </section>
+</main>
+
+<div class="after" id="tienda">
+  <div class="marq" aria-hidden="true"><span>¡RAM! <em>¡CLAC!</em> ¡ZAS! <b>¡PUM!</b> ¡CLIC! <u>¡TOMA!</u> ¡RAM! <em>¡CLAC!</em> ¡ZAS! <b>¡PUM!</b> ¡CLIC! <u>¡TOMA!</u> </span></div>
+  <div class="grid">
+    <a class="tile" href="#top" style="background:#ffcf3a"><small>De 3 a 5 años</small><h3>Piezas grandes</h3><p>Fáciles de agarrar e imposibles de tragar.</p></a>
+    <a class="tile" href="#top" style="background:#8fd3ff"><small>De 6 a 9 años</small><h3>Modelos 3 en 1</h3><p>Una caja, tres construcciones y mil inventos.</p></a>
+    <a class="tile" href="#top" style="background:#ffb3c7"><small>Para mayores</small><h3>Colección</h3><p>Sets de más de mil piezas para tardes largas.</p></a>
+  </div>
+  <div class="foot"><span>Tacatá · Marca ficticia</span><span>Demo conceptual de Studio Tresde · 3D en tiempo real, sin vídeo</span><a href="../index.html">← Todas las demos</a></div>
+</div>
+
+<script type="module">
+  import { start } from '../shared/voxel.js';
+  start({ mode: 'snap', studs: true, floor: true, loose: 46, offset: 8.4, shadow: 0.22, mobileScale: 0.56, mobileY: 6.2 })
+    .catch(() => { document.body.classList.add('no-webgl'); document.body.classList.remove('is-loading'); });
+</script>
+</body>
+</html>

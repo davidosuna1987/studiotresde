@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Tresde — Demos de webs inmersivas</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0c0b0a; --ink: #f3eadc; --muted: #9c9182; --line: rgba(243,234,220,.14); --pad: clamp(20px, 4.4vw, 72px); --ease: cubic-bezier(.2,.7,.1,1); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: "Inter Tight", system-ui, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  header { padding: clamp(60px, 12vh, 140px) var(--pad) clamp(40px, 7vh, 80px); max-width: 1500px; margin: 0 auto; }
+  .eyebrow { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  h1 { font-family: "Fraunces", serif; font-weight: 300; font-size: clamp(44px, 7.6vw, 124px); line-height: .96; letter-spacing: -.025em; margin-top: 22px; }
+  h1 em { font-style: italic; color: #e2a24c; }
+  header p.lead { margin-top: 28px; max-width: 58ch; color: #cfc5b4; font-size: clamp(16px, 1.3vw, 19px); }
+  main { padding: 0 var(--pad) 90px; max-width: 1500px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(18px, 2.4vw, 40px); }
+  .demo { display: block; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: #131110; transition: transform .7s var(--ease), border-color .4s; }
+  .demo:hover { transform: translateY(-8px); border-color: rgba(243,234,220,.4); }
+  .demo__img { aspect-ratio: 16 / 9; overflow: hidden; position: relative; background: #000; }
+  .demo__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.6s var(--ease); }
+  .demo:hover .demo__img img { transform: scale(1.07); }
+  .demo__img b { position: absolute; left: 18px; top: 16px; font: 500 11px "Inter Tight"; letter-spacing: .18em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; background: rgba(12,11,10,.7); backdrop-filter: blur(8px); }
+  .orb { position: absolute; inset: 0; background: radial-gradient(circle at 50% 46%, #f7d28a 0, #b9792a 9%, #3a2410 17%, #14100c 34%, #0c0a09 70%); }
+  .demo__body { padding: 26px 28px 28px; display: grid; grid-template-columns: 1fr auto; gap: 8px 20px; align-items: end; }
+  .demo h2 { font-family: "Fraunces", serif; font-weight: 400; font-size: clamp(28px, 2.8vw, 44px); letter-spacing: -.02em; line-height: 1; }
+  .demo p { color: var(--muted); font-size: 15px; grid-column: 1; }
+  .demo span.go { grid-row: 1 / span 2; grid-column: 2; width: 54px; height: 54px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 20px; transition: background .3s, color .3s, transform .5s var(--ease); }
+  .demo:hover span.go { background: var(--ink); color: var(--bg); transform: rotate(-45deg); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; grid-column: 1 / -1; margin-top: 12px; }
+  .tags i { font-style: normal; font-size: 12px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); color: #cfc5b4; }
+  footer { border-top: 1px solid var(--line); padding: 28px var(--pad); color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  @media (max-width: 820px) { main { grid-template-columns: 1fr; } }
+  .blk { position: absolute; inset: 0; display: grid; place-items: center; }
+  .blk i { display: grid; grid-template-columns: repeat(4, 34px); gap: 5px; transform: rotateX(54deg) rotateZ(42deg); transition: transform 1.2s var(--ease); }
+  .demo:hover .blk i { transform: rotateX(54deg) rotateZ(132deg) scale(1.08); }
+  .blk u { width: 34px; height: 34px; border-radius: 7px; box-shadow: -5px 5px 0 rgba(0,0,0,.28); }
+  .blk--toy { background: #ffcf3a; }
+  .blk--neon { background: radial-gradient(circle at 50% 50%, #17224d, #070b1a 70%); }
+  .blk--neon u { box-shadow: 0 0 18px currentColor; background: currentColor; }
+</style>
+</head>
+<body>
+<header>
+  <p class="eyebrow">Studio Tresde · Pruebas de concepto</p>
+  <h1>Webs que se <em>mueven</em><br>cuando haces scroll.</h1>
+  <p class="lead">Ocho demos con marcas ficticias para enseñar lo que queremos vender: páginas donde la imagen avanza con el scroll. Cinco usan vídeo troceado en fotogramas (dos de ellas con los planos encadenados sin cortes) y tres son 3D real en tiempo real, sin vídeo. Ábrelas en ordenador y también en el móvil.</p>
+</header>
+
+<main>
+  <a class="demo" href="nocturno/index.html">
+    <div class="demo__img"><img src="nocturno/frames/s2/d/0100.webp" alt="Espresso cayendo de la máquina"><b>01 · Producto</b></div>
+    <div class="demo__body">
+      <h2>Nocturno</h2><span class="go">→</span>
+      <p>Tostador de café de especialidad</p>
+      <div class="tags"><i>Oscuro</i><i>Tranquilo</i><i>Vídeo por scroll</i></div>
+    </div>
+  </a>
+  <a class="demo" href="cala/index.html">
+    <div class="demo__img"><img src="cala/frames/s1/d/0010.webp" alt="Cala vista desde el aire"><b>02 · Hotel</b></div>
+    <div class="demo__body">
+      <h2>Cala Serena</h2><span class="go">→</span>
+      <p>Hotel boutique frente al mar</p>
+      <div class="tags"><i>Claro</i><i>Editorial</i><i>El vídeo se abre a pantalla completa</i></div>
+    </div>
+  </a>
+  <a class="demo" href="brasa/index.html">
+    <div class="demo__img"><img src="brasa/frames/s1/d/0040.webp" alt="Carne sobre la parrilla con llamas"><b>03 · Restaurante</b></div>
+    <div class="demo__body">
+      <h2>Brasa</h2><span class="go">→</span>
+      <p>Asador de leña</p>
+      <div class="tags"><i>Enérgico</i><i>Tipografía en movimiento</i><i>Chispas, sellos, carta interactiva</i></div>
+    </div>
+  </a>
+  <a class="demo" href="aura/index.html">
+    <div class="demo__img"><div class="orb"></div><b>04 · Lujo</b></div>
+    <div class="demo__body">
+      <h2>Aura</h2><span class="go">→</span>
+      <p>Casa de perfumes</p>
+      <div class="tags"><i>3D real en tiempo real</i><i>Reacciona al ratón</i><i>Sin vídeo</i></div>
+    </div>
+  </a>
+  <a class="demo" href="alisios/index.html">
+    <div class="demo__img"><img src="alisios/frames/s2/d/0060.webp" alt="Yate navegando visto desde el aire"><b>05 · Náutica</b></div>
+    <div class="demo__body">
+      <h2>Alísios</h2><span class="go">→</span>
+      <p>Chárter privado de yates</p>
+      <div class="tags"><i>Vídeo encadenado sin cortes</i><i>Lujo oscuro</i><i>Capítulos</i></div>
+    </div>
+  </a>
+  <a class="demo" href="eter/index.html">
+    <div class="demo__img"><img src="eter/frames/s2/d/0030.webp" alt="Mar de nubes al atardecer desde un avión"><b>06 · Aviación</b></div>
+    <div class="demo__body">
+      <h2>Éter</h2><span class="go">→</span>
+      <p>Aviación privada</p>
+      <div class="tags"><i>Vídeo encadenado sin cortes</i><i>Altímetro en vivo</i><i>Cinemático</i></div>
+    </div>
+  </a>
+  <a class="demo" href="tacata/index.html">
+    <div class="demo__img"><div class="blk blk--toy"><i><u style="background:#e8412f"></u><u style="background:#2f7fe8"></u><u style="background:#f7f2e8"></u><u style="background:#3dbb6c"></u><u style="background:#ff6fa5"></u><u style="background:#e8412f"></u><u style="background:#7a5cf0"></u><u style="background:#2f7fe8"></u><u style="background:#3dbb6c"></u><u style="background:#f7f2e8"></u><u style="background:#e8412f"></u><u style="background:#ff8a2a"></u><u style="background:#2f7fe8"></u><u style="background:#ff6fa5"></u><u style="background:#3dbb6c"></u><u style="background:#7a5cf0"></u></i></div><b>07 · Juguetería</b></div>
+    <div class="demo__body">
+      <h2>Tacatá</h2><span class="go">→</span>
+      <p>Juguetería de bloques</p>
+      <div class="tags"><i>3D real en tiempo real</i><i>Bloques que se transforman</i><i>Divertido</i></div>
+    </div>
+  </a>
+  <a class="demo" href="voltio/index.html">
+    <div class="demo__img"><div class="blk blk--neon"><i><u style="color:#35e0ff"></u><u style="color:#35e0ff"></u><u style="color:#5aa2ff"></u><u style="color:#8a5cff"></u><u style="color:#35e0ff"></u><u style="color:#5aa2ff"></u><u style="color:#8a5cff"></u><u style="color:#c04dd0"></u><u style="color:#5aa2ff"></u><u style="color:#8a5cff"></u><u style="color:#c04dd0"></u><u style="color:#ff3d9a"></u><u style="color:#8a5cff"></u><u style="color:#c04dd0"></u><u style="color:#ff3d9a"></u><u style="color:#ff3d9a"></u></i></div><b>08 · Educación</b></div>
+    <div class="demo__body">
+      <h2>Voltio</h2><span class="go">→</span>
+      <p>Talleres de robótica para peques</p>
+      <div class="tags"><i>3D real en tiempo real</i><i>Se construye con el scroll</i><i>Neón</i></div>
+    </div>
+  </a>
+</main>
+
+<footer>
+  <span>Marcas ficticias. Vídeo de archivo con licencia libre (Pexels).</span>
+  <span>Studio Tresde · 2026</span>
+</footer>
+</body>
+</html>

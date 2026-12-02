@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aura — Eau de parfum N.º 07</title>
+<meta name="description" content="Demo conceptual de web con 3D en tiempo real (WebGL).">
+<meta name="theme-color" content="#0b0708">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+
+<div class="loader" aria-hidden="true">
+  <div class="loader__word"><span>A</span><span>u</span><span>r</span><span>a</span></div>
+  <div class="loader__line"><i></i></div>
+</div>
+
+<div class="bg" aria-hidden="true"></div>
+<div class="orb" aria-hidden="true"></div>
+<canvas id="gl" class="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="nav__logo" href="#top">Aura</a>
+  <nav class="nav__links" aria-label="Principal">
+    <a href="#salida">Salida</a>
+    <a href="#corazon">Corazón</a>
+    <a href="#fondo">Fondo</a>
+  </nav>
+  <a class="btn btn--ghost" href="#frasco">Reservar frasco</a>
+</header>
+
+<div class="meter" aria-hidden="true"><i></i></div>
+<div class="counter" aria-hidden="true"><b id="count">01</b><span>/ 06</span></div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="scene scene--hero" data-scene>
+    <div class="pin">
+      <div class="cap cap--hero">
+        <p class="eyebrow"><span>Eau de parfum</span><span>Edición N.º 07</span></p>
+        <h1>
+          <span class="line"><span>Lo que queda</span></span>
+          <span class="line"><span><em>cuando te vas.</em></span></span>
+        </h1>
+        <p class="lead">Un perfume no se lleva puesto. Se deja atrás. Aura es la estela: tres tiempos, una sola materia que cambia contigo.</p>
+        <div class="hint"><i></i><span>Desliza · mueve el cursor</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- I · SALIDA -->
+  <section class="scene scene--note scene--right" id="salida" data-scene>
+    <div class="pin">
+      <div class="numeral" data-drift="-1">I</div>
+      <div class="cap">
+        <p class="eyebrow"><span>I — Salida</span><span>0 – 15 min</span></p>
+        <h2><span class="line"><span>Bergamota</span></span><span class="line"><span><em>al amanecer.</em></span></span></h2>
+        <p class="body">El primer minuto es luz. Cítricos de Calabria recién cortados y una chispa de pimienta rosa que despierta la piel antes de que digas nada.</p>
+        <ul class="notes">
+          <li><b>Bergamota</b><span>Calabria</span></li>
+          <li><b>Pimienta rosa</b><span>Madagascar</span></li>
+          <li><b>Neroli</b><span>Túnez</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- II · CORAZÓN -->
+  <section class="scene scene--note scene--left" id="corazon" data-scene>
+    <div class="pin">
+      <div class="numeral" data-drift="1">II</div>
+      <div class="cap">
+        <p class="eyebrow"><span>II — Corazón</span><span>15 min – 4 h</span></p>
+        <h2><span class="line"><span>Rosa de mayo,</span></span><span class="line"><span><em>sin azúcar.</em></span></span></h2>
+        <p class="body">Cuando la luz se calma aparece la flor. Una rosa seca, casi mineral, sostenida por iris y un fondo de té negro. Nada empalagoso, nada obvio.</p>
+        <ul class="notes">
+          <li><b>Rosa centifolia</b><span>Grasse</span></li>
+          <li><b>Iris pallida</b><span>Toscana</span></li>
+          <li><b>Té negro</b><span>Yunnan</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- III · FONDO -->
+  <section class="scene scene--note scene--right" id="fondo" data-scene>
+    <div class="pin">
+      <div class="numeral" data-drift="-1">III</div>
+      <div class="cap">
+        <p class="eyebrow"><span>III — Fondo</span><span>4 h – 12 h</span></p>
+        <h2><span class="line"><span>Humo, ámbar</span></span><span class="line"><span><em>y piel.</em></span></span></h2>
+        <p class="body">Lo que recuerdan de ti al día siguiente. Ámbar gris, madera de oud y un hilo de incienso que se queda en la bufanda, en la almohada, en la memoria.</p>
+        <ul class="notes">
+          <li><b>Ámbar gris</b><span>Atlántico</span></li>
+          <li><b>Oud</b><span>Assam</span></li>
+          <li><b>Incienso</b><span>Omán</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEXTO EN MOVIMIENTO -->
+  <section class="scene scene--run" data-scene>
+    <div class="pin">
+      <div class="run run--a" data-run="-1"><span>Bergamota</span><i>✦</i><span><em>Rosa de mayo</em></span><i>✦</i><span>Ámbar gris</span><i>✦</i><span><em>Oud</em></span><i>✦</i><span>Bergamota</span><i>✦</i><span><em>Rosa de mayo</em></span></div>
+      <div class="run run--b" data-run="1"><span><em>Doce horas</em></span><i>✦</i><span>Una sola materia</span><i>✦</i><span><em>Tres tiempos</em></span><i>✦</i><span>Doce horas</span><i>✦</i><span><em>Una sola materia</em></span></div>
+    </div>
+  </section>
+
+  <!-- CIERRE -->
+  <section class="scene scene--cta" id="frasco" data-scene>
+    <div class="cta">
+      <p class="eyebrow"><span>Edición de 500 frascos numerados</span></p>
+      <h2>Aura <em>N.º 07</em></h2>
+      <p class="price"><b>148 €</b><span>Eau de parfum · 50 ml</span></p>
+      <a class="btn" href="#top">Reservar mi frasco</a>
+    </div>
+    <footer class="footer">
+      <a href="../index.html">← Todas las demos</a>
+      <span>Marca ficticia · Demo conceptual de Studio Tresde</span>
+      <span>3D en tiempo real · WebGL</span>
+    </footer>
+  </section>
+</main>
+
+<script src="../shared/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cala Serena — Hotel boutique frente al mar</title>
+<meta name="description" content="Demo conceptual de web inmersiva para hotel boutique.">
+<meta name="theme-color" content="#f4efe6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__brand">Cala Serena</div>
+  <div class="loader__row"><span>Abriendo las ventanas</span><span class="loader__num"><b id="loaderNum">0</b>%</span></div>
+  <div class="loader__bar"><i id="loaderBar"></i></div>
+</div>
+
+<header class="nav">
+  <a class="nav__logo" href="#top" aria-label="Cala Serena, inicio">Cala Serena</a>
+  <nav class="nav__links" aria-label="Principal">
+    <a href="#llegar">El lugar</a>
+    <a href="#quedarse">La casa</a>
+    <a href="#suites">Suites</a>
+    <a href="#reservar">Reservar</a>
+  </nav>
+  <a class="btn btn--sm" href="#reservar">Consultar fechas</a>
+</header>
+
+<canvas id="stage" class="stage" aria-hidden="true"></canvas>
+<div class="stage-shade" aria-hidden="true"></div>
+
+<main id="top">
+
+  <section class="scene" id="llegar" data-scene="0">
+    <div class="scene__pin">
+      <div class="cap cap--hero" data-from="-1" data-to="0.13">
+        <p class="eyebrow">Hotel boutique · Mallorca</p>
+        <h1>Cala <em>Serena</em></h1>
+      </div>
+      <div class="cap cap--herofoot" data-from="-1" data-to="0.1">
+        <span>14 suites frente al mar</span>
+        <span class="scrollhint"><i></i>Desliza</span>
+        <span>Abierto de abril a octubre</span>
+      </div>
+
+      <div class="cap cap--card cap--left" data-from="0.36" data-to="0.64">
+        <p class="num">01 · Llegar</p>
+        <h2>El camino termina<br><em>donde empieza el agua.</em></h2>
+        <p>Una pista de pinos, una curva y, de pronto, la cala. No hay vecinos, no hay carretera, no hay prisa.</p>
+      </div>
+
+      <div class="cap cap--card cap--right" data-from="0.7" data-to="1.2">
+        <p class="num">El lugar</p>
+        <h2>Cuarenta minutos<br><em>de todo lo demás.</em></h2>
+        <p>A 38 km del aeropuerto de Palma y a un mundo de distancia. Te recogemos nosotros.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="quedarse" data-scene="1">
+    <div class="scene__pin">
+      <div class="cap cap--card cap--left" data-from="0.12" data-to="0.5">
+        <p class="num">02 · Quedarse</p>
+        <h2>Las mañanas<br><em>son largas aquí.</em></h2>
+        <p>Naranjas del huerto, pan del pueblo y una piscina que se confunde con el horizonte. El desayuno se sirve hasta la una.</p>
+      </div>
+
+      <div class="cap cap--card cap--right" data-from="0.58" data-to="1.2">
+        <p class="num">La casa</p>
+        <ul class="facts">
+          <li><b>14</b><span>suites, todas con terraza</span></li>
+          <li><b>26°</b><span>el agua, de mayo a octubre</span></li>
+          <li><b>0</b><span>relojes en toda la casa</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="parar" data-scene="2">
+    <div class="scene__pin">
+      <div class="cap cap--card cap--left" data-from="0.12" data-to="0.5">
+        <p class="num">03 · Parar</p>
+        <h2>El único plan<br><em>es mirar el cielo.</em></h2>
+        <p>Sin animación, sin música de fondo, sin horarios. Solo el mar, la luz y el tiempo que hacía falta.</p>
+      </div>
+
+      <div class="cap cap--center" data-from="0.62" data-to="1.2">
+        <h2 class="big">Ven a no hacer <em>nada.</em></h2>
+        <a class="btn" href="#reservar">Consultar disponibilidad</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="content">
+
+    <section class="manifesto">
+      <p class="eyebrow">La filosofía</p>
+      <p class="manifesto__text" id="manifesto">Una casa pequeña junto al mar, llevada por la misma familia desde hace tres generaciones. Pocas habitaciones, buena mesa y todo el silencio que quieras.</p>
+    </section>
+
+    <section class="suites" id="suites">
+      <header class="suites__head">
+        <h2>Tres maneras<br><em>de despertarse.</em></h2>
+        <p>Todas las suites miran al mar. Cambia el tamaño de la terraza y lo cerca que quieres tener el agua.</p>
+      </header>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card__img"><img src="frames/s1/m/0060.webp" alt="Vista aérea de la cala" loading="lazy"></div>
+          <p class="card__meta">32 m² · Terraza</p>
+          <h3>Suite Pinar</h3>
+          <p class="card__price">desde 240 € <span>/ noche</span></p>
+        </article>
+        <article class="card reveal">
+          <div class="card__img"><img src="frames/s2/m/0006.webp" alt="Piscina infinita frente al mar" loading="lazy"></div>
+          <p class="card__meta">46 m² · Acceso a piscina</p>
+          <h3>Suite Horizonte</h3>
+          <p class="card__price">desde 380 € <span>/ noche</span></p>
+        </article>
+        <article class="card reveal">
+          <div class="card__img"><img src="frames/s3/m/0080.webp" alt="Cielo reflejado en el agua" loading="lazy"></div>
+          <p class="card__meta">70 m² · Piscina privada</p>
+          <h3>Villa Serena</h3>
+          <p class="card__price">desde 620 € <span>/ noche</span></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="rows">
+      <div class="row reveal"><span>01</span><h3>Desayuno hasta la una</h3><p>Producto del huerto y del mercado de Santanyí.</p></div>
+      <div class="row reveal"><span>02</span><h3>Cala de uso exclusivo</h3><p>Hamacas, kayaks y un chiringuito solo para huéspedes.</p></div>
+      <div class="row reveal"><span>03</span><h3>Barca al atardecer</h3><p>Salida diaria en llaüt tradicional, con vermut a bordo.</p></div>
+      <div class="row reveal"><span>04</span><h3>Traslado incluido</h3><p>Te recogemos en el aeropuerto en estancias de tres noches o más.</p></div>
+    </section>
+
+    <section class="cta" id="reservar">
+      <p class="eyebrow">Temporada 2027</p>
+      <h2>Quedan pocas fechas<br><em>para junio.</em></h2>
+      <form class="booking" onsubmit="return false">
+        <label><span>Llegada</span><b>12 jun</b></label>
+        <label><span>Salida</span><b>16 jun</b></label>
+        <label><span>Huéspedes</span><b>2 adultos</b></label>
+        <button class="btn btn--light" type="submit">Ver disponibilidad</button>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <span class="footer__logo">Cala Serena</span>
+      <span>Marca ficticia · Demo conceptual de Studio Tresde</span>
+      <a href="../index.html">← Todas las demos</a>
+    </footer>
+  </div>
+</main>
+
+<script>
+(() => {
+  const sm = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+  let last = '';
+  window.DEMO = {
+    bg: '#f4efe6', bg0: 'rgba(244,239,230,0)', zoom: 0.05,
+    scenes: [
+      { dir: 's1', count: 120, mfit: 'cover' },
+      { dir: 's2', count: 120, mfit: 'cover' },
+      { dir: 's3', count: 120, mfit: 'cover' },
+    ],
+    // El vídeo empieza como una ventana enmarcada y se abre a pantalla completa
+    onFrame({ active, p, alpha, canvas, vw, vh }) {
+      const open = active === 0 ? sm(0.02, 0.24, p) : 1;
+      const m = vw < 860;
+      const t = (1 - open) * (m ? 33 : 31), b = (1 - open) * (m ? 15 : 13), x = (1 - open) * (m ? 5 : 9);
+      const r = (1 - open) * (m ? 18 : 26);
+      const clip = `inset(${t.toFixed(2)}vh ${x.toFixed(2)}vw ${b.toFixed(2)}vh round ${r.toFixed(1)}px)`;
+      if (clip !== last) { canvas.style.clipPath = clip; last = clip; }
+      document.body.classList.toggle('on-video', open > 0.6 && alpha > 0.5);
+    },
+  };
+})();
+</script>
+<script src="../shared/lenis.min.js"></script>
+<script src="../shared/scrollseq.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voltio — Talleres de robótica para peques</title>
+<meta name="description" content="Demo conceptual de web 3D: cubos de neón que se construyen con el scroll.">
+<meta name="theme-color" content="#070b1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<style>
+  :root { --bg: #070b1a; --ink: #eaf6ff; --muted: #8e9cc4; --cyan: #35e0ff; --mag: #ff3d9a; --lime: #b6ff3c; --pad: clamp(20px, 5vw, 80px); --ease: cubic-bezier(.2, .8, .2, 1); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); }
+  body { font-family: "Sora", system-ui, sans-serif; font-weight: 300; color: var(--ink); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .stage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; transition: opacity 1s; }
+  body.is-loading .stage { opacity: 0; }
+  body.no-webgl .stage { display: none; }
+  .grain { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(120% 90% at 50% 50%, transparent 40%, rgba(7, 11, 26, .75) 100%); }
+
+  .nav { position: fixed; z-index: 20; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 22px var(--pad); mix-blend-mode: normal; }
+  .logo { font: 900 20px/1 "Unbounded"; letter-spacing: .02em; }
+  .logo b { color: var(--lime); }
+  .btn { display: inline-flex; align-items: center; gap: 12px; font: 700 12px/1 "Unbounded"; letter-spacing: .08em; text-transform: uppercase; padding: 17px 24px; border-radius: 999px; background: var(--lime); color: #0a1020; transition: transform .4s var(--ease), box-shadow .4s; }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 0 40px rgba(182, 255, 60, .55); }
+  .btn--ghost { background: none; color: var(--ink); border: 1px solid rgba(234, 246, 255, .3); }
+  .btn--ghost:hover { box-shadow: 0 0 40px rgba(53, 224, 255, .35); border-color: var(--cyan); }
+
+  .hud { position: fixed; z-index: 20; left: var(--pad); bottom: 26px; right: var(--pad); display: flex; align-items: flex-end; justify-content: space-between; font: 400 11px/1 "Unbounded"; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); pointer-events: none; transition: opacity .5s; }
+  .hud b { font-weight: 700; color: var(--ink); font-size: 26px; letter-spacing: 0; display: block; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .hud .bar { flex: 1; height: 2px; margin: 0 28px 6px; background: rgba(234, 246, 255, .14); position: relative; }
+  .hud .bar i { position: absolute; inset: 0; background: linear-gradient(90deg, var(--cyan), var(--mag)); transform-origin: left; transform: scaleX(var(--f, 0)); box-shadow: 0 0 14px var(--mag); }
+  body.at-end .hud { opacity: 0; }
+
+  .step { position: relative; z-index: 2; min-height: 160vh; display: flex; align-items: center; padding: 0 var(--pad); }
+  .step:first-of-type { min-height: 120vh; }
+  .step--r { justify-content: flex-end; }
+  .step--c { justify-content: center; text-align: center; align-items: flex-end; padding-bottom: 21vh; }
+  .txt { width: min(540px, 42vw); }
+  .step--c .txt { width: min(900px, 90vw); }
+  .eyebrow { font: 400 11px/1 "Unbounded"; letter-spacing: .22em; text-transform: uppercase; color: var(--cyan); margin-bottom: 26px; display: flex; align-items: center; gap: 12px; }
+  .step--c .eyebrow { justify-content: center; }
+  .eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--lime); box-shadow: 0 0 12px var(--lime); }
+  h1, h2 { font-family: "Unbounded"; font-weight: 900; line-height: .98; letter-spacing: -.02em; text-transform: uppercase; }
+  h1 { font-size: clamp(40px, 5.4vw, 92px); }
+  h2 { font-size: clamp(34px, 4.6vw, 76px); }
+  h1 em, h2 em { font-style: normal; color: var(--cyan); text-shadow: 0 0 34px rgba(53, 224, 255, .45); }
+  .txt p { font-size: clamp(16px, 1.25vw, 19px); line-height: 1.6; color: #c4cfee; margin: 26px 0 32px; max-width: 30em; }
+  .step--c .txt p { margin-left: auto; margin-right: auto; }
+  .meta { display: flex; gap: 34px; margin-bottom: 30px; }
+  .meta div { font: 400 10px/1.5 "Unbounded"; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .meta b { display: block; font: 700 28px/1.1 "Unbounded"; letter-spacing: 0; color: var(--ink); }
+  .txt > * { opacity: 0; transform: translateY(36px); filter: blur(8px); transition: opacity .7s var(--ease), transform .9s var(--ease), filter .7s; }
+  .step.is-active .txt > * { opacity: 1; transform: none; filter: none; }
+  .step.is-active .txt > :nth-child(2) { transition-delay: .08s; }
+  .step.is-active .txt > :nth-child(3) { transition-delay: .16s; }
+  .step.is-active .txt > :nth-child(4) { transition-delay: .24s; }
+
+  .after { position: relative; z-index: 3; background: linear-gradient(180deg, rgba(7, 11, 26, 0), var(--bg) 14%); padding: 22vh var(--pad) 40px; }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .plan { border: 1px solid rgba(234, 246, 255, .14); border-radius: 22px; padding: 32px; background: rgba(15, 22, 48, .7); backdrop-filter: blur(10px); transition: transform .5s var(--ease), border-color .4s, box-shadow .5s; }
+  .plan:hover { transform: translateY(-8px); border-color: var(--cyan); box-shadow: 0 20px 60px rgba(53, 224, 255, .16); }
+  .plan small { font: 400 10px "Unbounded"; letter-spacing: .18em; text-transform: uppercase; color: var(--lime); }
+  .plan h3 { font: 700 26px/1.15 "Unbounded"; margin: 14px 0 12px; }
+  .plan p { color: #c4cfee; line-height: 1.6; font-size: 15px; }
+  .plan b { display: block; margin-top: 26px; font: 700 20px "Unbounded"; }
+  .foot { display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: space-between; margin-top: 80px; padding-top: 26px; border-top: 1px solid rgba(234, 246, 255, .14); font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .step, .step--r, .step--c { align-items: flex-end; justify-content: flex-start; text-align: left; padding-bottom: 14vh; min-height: 150vh; }
+    .step--c .eyebrow { justify-content: flex-start; }
+    .txt, .step--c .txt { width: 100%; }
+    h1 { font-size: 12.5vw; } h2 { font-size: 9.6vw; }
+    .txt p { margin: 16px 0 22px; font-size: 15px; }
+    .meta { gap: 22px; margin-bottom: 20px; } .meta b { font-size: 22px; }
+    .hud { bottom: 16px; } .hud b { font-size: 18px; } .hud .bar { margin: 0 14px 4px; }
+    .nav .btn { padding: 13px 16px; font-size: 10px; }
+    .plans { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body class="is-loading" data-scene="0">
+
+<header class="nav">
+  <a class="logo" href="#top">VOLT<b>IO</b></a>
+  <a class="btn" href="#talleres">Reservar plaza</a>
+</header>
+
+<canvas id="stage" class="stage" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="hud" aria-hidden="true">
+  <div>Construcción<b id="pct">000 %</b></div>
+  <div class="bar"><i></i></div>
+  <div style="text-align:right">Misión<b id="mis">01 / 05</b></div>
+</div>
+
+<main id="top">
+  <section class="step" data-shape="cube" data-side="0.7" data-ry="0.6" data-spin="0.22">
+    <div class="txt">
+      <p class="eyebrow">Talleres de robótica · de 7 a 14 años</p>
+      <h1>Todo empieza con <em>un cubo.</em></h1>
+      <p>Y con la pregunta que hacemos el primer día: ¿qué podría llegar a ser esto? Baja despacio y lo construyes tú.</p>
+    </div>
+  </section>
+
+  <section class="step step--r" data-shape="rover" data-side="-0.72" data-ry="-0.6">
+    <div class="txt">
+      <p class="eyebrow">Misión 02 · Rodar</p>
+      <h2>Primero, que <em>se mueva.</em></h2>
+      <p>Motores, ruedas y un sensor de distancia. En cuatro sesiones su rover esquiva sillas, gatos y abuelas.</p>
+      <div class="meta"><div><b>4</b>sesiones</div><div><b>2</b>motores</div><div><b>0</b>pantallas</div></div>
+    </div>
+  </section>
+
+  <section class="step" data-shape="rocket" data-side="0.72" data-ry="0.4" data-spin="0.12">
+    <div class="txt">
+      <p class="eyebrow">Misión 03 · Despegar</p>
+      <h2>Luego, que <em>suba.</em></h2>
+      <p>Programan la cuenta atrás, calculan el empuje y lanzan un cohete de agua en el patio. Sí, se mojan.</p>
+      <div class="meta"><div><b>38 m</b>récord del curso</div><div><b>100 %</b>risas</div></div>
+    </div>
+  </section>
+
+  <section class="step step--r" data-shape="planet" data-side="-0.7" data-ry="0">
+    <div class="txt">
+      <p class="eyebrow">Misión 04 · Explorar</p>
+      <h2>Y que llegue <em>lejos.</em></h2>
+      <p>Diseñan su propio planeta, lo simulan y deciden dónde aterrizar. Geometría y física sin darse cuenta.</p>
+      <a class="btn btn--ghost" href="#talleres">Ver el temario</a>
+    </div>
+  </section>
+
+  <section class="step step--c" data-shape="trophy" data-side="0" data-ry="0.3" data-spin="0.35" data-y="4.2">
+    <div class="txt">
+      <p class="eyebrow">Misión 05 · Enseñarlo</p>
+      <h2>Lo ha hecho <em>ella sola.</em></h2>
+      <p>Cada trimestre acaba con una feria donde enseñan lo que han construido. El trofeo es lo de menos.</p>
+      <a class="btn" href="#talleres">Reservar clase de prueba</a>
+    </div>
+  </section>
+</main>
+
+<div class="after" id="talleres">
+  <div class="plans">
+    <div class="plan"><small>7 – 9 años</small><h3>Chispa</h3><p>Construir, enchufar y ver qué pasa. Una tarde a la semana.</p><b>49 € / mes</b></div>
+    <div class="plan"><small>10 – 12 años</small><h3>Circuito</h3><p>Sensores, motores y sus primeras líneas de código de verdad.</p><b>59 € / mes</b></div>
+    <div class="plan"><small>13 – 14 años</small><h3>Órbita</h3><p>Proyecto propio de principio a fin, con presentación pública.</p><b>69 € / mes</b></div>
+  </div>
+  <div class="foot"><span>Voltio · Marca ficticia</span><span>Demo conceptual de Studio Tresde · 3D en tiempo real, sin vídeo</span><a href="../index.html">← Todas las demos</a></div>
+</div>
+
+<script type="module">
+  import { start } from '../shared/voxel.js';
+  const pct = document.getElementById('pct'), mis = document.getElementById('mis'), root = document.documentElement;
+  let last = -1;
+  start({
+    mode: 'scrub', floor: false, background: '#070b1a', loose: 170, gap: 0.86, bevel: 0.1, roughness: 0.25, metalness: 0.1, env: 0.35,
+    glow: 0.16, bloom: { strength: 0.34, radius: 0.6, threshold: 0.72 }, exposure: 0.95, offset: 7.6, arc: 2, burst: 9,
+    palette: [0x35e0ff, 0xff3d9a, 0xeaf6ff, 0x8a5cff], mobileScale: 0.58, mobileY: 4.4,
+    onFrame({ f, n, active }) {
+      const v = Math.round(f / (n - 1) * 100);
+      if (v !== last) { last = v; pct.textContent = String(v).padStart(3, '0') + ' %'; mis.textContent = '0' + (active + 1) + ' / 0' + n; root.style.setProperty('--f', (f / (n - 1)).toFixed(3)); }
+      document.body.classList.toggle('at-end', document.getElementById('talleres').getBoundingClientRect().top < innerHeight * 0.75);
+    },
+  }).catch(() => { document.body.classList.add('no-webgl'); document.body.classList.remove('is-loading'); });
+</script>
+</body>
+</html>
